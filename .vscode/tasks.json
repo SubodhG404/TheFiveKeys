@@ -1,0 +1,36 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build The Five Keys",
+            "type": "process",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "src/main.cpp",
+                "-I",
+                "C:/Libraries/SDL2/include",
+                "-L",
+                "C:/Libraries/SDL2/lib",
+                "-lmingw32",
+                "-lSDL2main",
+                "-lSDL2",
+                "-o",
+                "build/TheFiveKeys.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        }
+    ]
+}
