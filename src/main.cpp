@@ -3,15 +3,30 @@
 Game *game = nullptr;
 int main(int argc, char *argv[])
 {
+    (void)argc;
+    (void)argv;
+
     game = new Game();
     game->init("The Five Keys", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1280, 720, false);
 
+    const Uint64 targetFrameMs = 1000 / 60;
+    Uint64 lastTicks = SDL_GetTicks64();
+
     while (game->running())
     {
-        game->handleEvents();
-        game->update();
-        game->render();
-    }
+        Uint64 framestart = SDL_GetTicks64();
+        float dt = static_cast<float>(framestart - lastTicks) / 1000.0f;
+        lastTicks = framestart;
 
+        game->handleEvents();
+        game->update(dt);
+        game->render();
+
+        Uint64 frameElapsed = SDL_GetTicks64() - framestart;
+        if (frameElapsed < targetFrameMs)
+        {
+            SDL_Delay(static_cast<Uint32>(targetFrameMs - frameElapsed));
+        }
+    }
     game->clean();
 }

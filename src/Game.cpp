@@ -49,20 +49,23 @@ void Game::init(const char *title, int xpos, int ypos, int width, int height, bo
 void Game::handleEvents()
 {
     SDL_Event event;
-    SDL_PollEvent(&event);
-
-    switch (event.type)
+    while (SDL_PollEvent(&event))
     {
-    case SDL_QUIT:
-        isRunning = false;
-        break;
+
+        switch (event.type)
+        {
+        case SDL_QUIT:
+            isRunning = false;
+            break;
+        default:
+            break;
+        }
     }
 }
 
-void Game::update()
+void Game::update(float dt) // elapsed time
 {
-    count++;
-    std::cout << count << std::endl;
+    (void)dt;
 }
 
 void Game::render()

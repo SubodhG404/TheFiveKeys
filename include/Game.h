@@ -5,9 +5,9 @@ class Game
 {
 
 private:
-    bool isRunning;
-    SDL_Window *window;
-    SDL_Renderer *renderer;
+    bool isRunning = false;
+    SDL_Window *window = nullptr;
+    SDL_Renderer *renderer = nullptr;
     int count = 0;
 
 public:
@@ -17,7 +17,7 @@ public:
     void init(const char *title, int xpos, int ypos, int width, int height, bool fullscreen);
 
     void handleEvents();
-    void update();
+    void update(float dt);
     void render();
     void clean();
     bool running() { return isRunning; }
