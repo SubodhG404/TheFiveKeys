@@ -8,7 +8,7 @@ private:
     bool isRunning = false;
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
-    int count = 0;
+    SDL_Texture *testtexture = nullptr;
 
 public:
     Game();

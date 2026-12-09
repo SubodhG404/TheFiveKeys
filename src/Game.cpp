@@ -37,6 +37,32 @@ void Game::init(const char *title, int xpos, int ypos, int width, int height, bo
             std::cout << "Renderer Created" << std::endl;
         }
 
+        SDL_Surface *surface = SDL_CreateRGBSurfaceWithFormat(
+            0,   // flag = 0
+            128, // surface width
+            128, // sruface height
+            32,  // bits per pixel
+            SDL_PIXELFORMAT_RGBA32);
+
+        if (surface == nullptr)
+        {
+            std::cout << "Error Creating Suface!" << std::endl;
+        }
+
+        SDL_FillRect(surface, nullptr, // null ptr means fill the whole surface
+                     SDL_MapRGBA(surface->format, 44, 255, 5, 100));
+
+        // created surface, now to create texture
+
+        testtexture = SDL_CreateTextureFromSurface(renderer, surface);
+
+        SDL_FreeSurface(surface); // freed surface
+
+        if (testtexture == nullptr)
+        {
+            std::cout << "Couldn't Create the texture" << std::endl;
+        }
+
         isRunning = true;
     }
 
@@ -70,13 +96,27 @@ void Game::update(float dt) // elapsed time
 
 void Game::render()
 {
+
     SDL_RenderClear(renderer);
     // we add stuff to render
+    SDL_Rect Destination = {
+        100,
+        100,
+        128,
+        128};
+
+    SDL_RenderCopy(
+        renderer,
+        testtexture,
+        nullptr, // draw entire texture
+        &Destination);
+
     SDL_RenderPresent(renderer);
 }
 
 void Game::clean()
 {
+    SDL_DestroyTexture(testtexture);
     SDL_DestroyWindow(window);
     SDL_DestroyRenderer(renderer);
     SDL_Quit();
