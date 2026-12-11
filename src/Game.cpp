@@ -39,8 +39,8 @@ void Game::init(const char *title, int xpos, int ypos, int width, int height, bo
 
         SDL_Surface *surface = SDL_CreateRGBSurfaceWithFormat(
             0,   // flag = 0
-            128, // surface width
-            128, // sruface height
+            40,  // surface width
+            100, // sruface height
             32,  // bits per pixel
             SDL_PIXELFORMAT_RGBA32);
 
@@ -80,6 +80,51 @@ void Game::handleEvents()
 
         switch (event.type)
         {
+        case SDL_KEYDOWN:
+            if (event.key.repeat == 0)
+            {
+                switch (event.key.keysym.sym)
+                {
+                case SDLK_w:
+                    moveUp = true;
+                    break;
+                case SDLK_a:
+                    moveLeft = true;
+                    break;
+                case SDLK_s:
+                    moveDown = true;
+                    break;
+                case SDLK_d:
+                    moveRight = true;
+                    break;
+                case SDLK_ESCAPE:
+                    isRunning = false;
+                    break;
+                default:
+                    break;
+                }
+            }
+            break;
+
+        case SDL_KEYUP:
+            switch (event.key.keysym.sym)
+            {
+            case SDLK_w:
+                moveUp = false;
+                break;
+            case SDLK_a:
+                moveLeft = false;
+                break;
+            case SDLK_s:
+                moveDown = false;
+                break;
+            case SDLK_d:
+                moveRight = false;
+                break;
+            default:
+                break;
+            }
+            break;
         case SDL_QUIT:
             isRunning = false;
             break;
@@ -91,7 +136,14 @@ void Game::handleEvents()
 
 void Game::update(float dt) // elapsed time
 {
-    (void)dt;
+    if (moveUp)
+        playerY -= playerSpeed * dt;
+    if (moveDown)
+        playerY += playerSpeed * dt;
+    if (moveLeft)
+        playerX -= playerSpeed * dt;
+    if (moveRight)
+        playerX += playerSpeed * dt;
 }
 
 void Game::render()
@@ -100,10 +152,10 @@ void Game::render()
     SDL_RenderClear(renderer);
     // we add stuff to render
     SDL_Rect Destination = {
-        100,
-        100,
-        128,
-        128};
+        static_cast<int>(playerX),
+        static_cast<int>(playerY),
+        20,
+        50};
 
     SDL_RenderCopy(
         renderer,

@@ -1,6 +1,6 @@
 #pragma once
 #include <SDL2/SDL.h>
-
+#include <vector>
 class Game
 {
 
@@ -9,6 +9,13 @@ private:
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
     SDL_Texture *testtexture = nullptr;
+    float playerX = 100.0f;
+    float playerY = 100.0f;
+    float playerSpeed = 250.0f; // pixels per second
+    bool moveUp = false;
+    bool moveDown = false;
+    bool moveLeft = false;
+    bool moveRight = false;
 
 public:
     Game();
