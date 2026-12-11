@@ -136,25 +136,65 @@ void Game::handleEvents()
 
 void Game::update(float dt) // elapsed time
 {
+    const int margin = 40;
     SDL_GetWindowSize(window, &windowWidth, &windowHeight);
-    if (moveUp)
-        playerY -= playerSpeed * dt;
-    if (moveDown)
-        playerY += playerSpeed * dt;
-    if (moveLeft)
-        playerX -= playerSpeed * dt;
-    if (moveRight)
-        playerX += playerSpeed * dt;
 
-    playerY = std::clamp(playerY, 0.0f, static_cast<float>(windowHeight - playerHeight));
-    playerX = std::clamp(playerX, 0.0f, static_cast<float>(windowWidth - playerWidth));
+    if (moveUp)
+    {
+        playerY -= playerSpeed * dt;
+        if (playerX < 340 && playerX + playerWidth > 300 && playerY < 340 && playerY + playerHeight > 300)
+            playerY += playerSpeed * dt;
+    }
+    if (moveDown)
+    {
+        playerY += playerSpeed * dt;
+        if (playerX < 340 && playerX + playerWidth > 300 && playerY < 340 && playerY + playerHeight > 300)
+            playerY -= playerSpeed * dt;
+    }
+    if (moveLeft)
+    {
+        playerX -= playerSpeed * dt;
+        if (playerX < 340 && playerX + playerWidth > 300 && playerY < 340 && playerY + playerHeight > 300)
+            playerX += playerSpeed * dt;
+    }
+    if (moveRight)
+    {
+        playerX += playerSpeed * dt;
+        if (playerX < 340 && playerX + playerWidth > 300 && playerY < 340 && playerY + playerHeight > 300)
+            playerX -= playerSpeed * dt;
+    }
+
+    playerY = std::clamp(playerY, static_cast<float>(margin), static_cast<float>(windowHeight - margin - playerHeight));
+    playerX = std::clamp(playerX, static_cast<float>(margin), static_cast<float>(windowWidth - margin - playerWidth));
 }
 
 void Game::render()
 {
 
+    SDL_SetRenderDrawColor(renderer, 30, 30, 35, 255);
     SDL_RenderClear(renderer);
     // we add stuff to render
+
+    const int margin = 40;
+
+    SDL_Rect roomRect = {
+        margin,
+        margin,
+        windowWidth - margin * 2,
+        windowHeight - margin * 2};
+
+    SDL_SetRenderDrawColor(renderer, 180, 190, 175, 255);
+    SDL_RenderDrawRect(renderer, &roomRect);
+
+    SDL_Rect obstacleRect = {
+        300,
+        300,
+        40,
+        40};
+
+    SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
+    SDL_RenderFillRect(renderer, &obstacleRect);
+
     SDL_Rect Destination = {
         static_cast<int>(playerX),
         static_cast<int>(playerY),
