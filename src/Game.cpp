@@ -136,6 +136,7 @@ void Game::handleEvents()
 
 void Game::update(float dt) // elapsed time
 {
+    SDL_GetWindowSize(window, &windowWidth, &windowHeight);
     if (moveUp)
         playerY -= playerSpeed * dt;
     if (moveDown)
@@ -144,6 +145,9 @@ void Game::update(float dt) // elapsed time
         playerX -= playerSpeed * dt;
     if (moveRight)
         playerX += playerSpeed * dt;
+
+    playerY = std::clamp(playerY, 0.0f, static_cast<float>(windowHeight - playerHeight));
+    playerX = std::clamp(playerX, 0.0f, static_cast<float>(windowWidth - playerWidth));
 }
 
 void Game::render()
@@ -154,8 +158,8 @@ void Game::render()
     SDL_Rect Destination = {
         static_cast<int>(playerX),
         static_cast<int>(playerY),
-        20,
-        50};
+        playerWidth,
+        playerHeight};
 
     SDL_RenderCopy(
         renderer,

@@ -1,6 +1,7 @@
 #pragma once
 #include <SDL2/SDL.h>
 #include <vector>
+#include <algorithm>
 class Game
 {
 
@@ -16,6 +17,9 @@ private:
     bool moveDown = false;
     bool moveLeft = false;
     bool moveRight = false;
+    int windowWidth, windowHeight;
+    int playerWidth = 20;
+    int playerHeight = 50;
 
 public:
     Game();
