@@ -63,6 +63,9 @@ void Game::init(const char *title, int xpos, int ypos, int width, int height, bo
             std::cout << "Couldn't Create the texture" << std::endl;
         }
 
+        obstacles.push_back(SDL_Rect{300, 300, 40, 40});
+        obstacles.push_back(SDL_Rect{500, 500, 50, 60});
+
         isRunning = true;
     }
 
@@ -156,7 +159,17 @@ void Game::update(float dt) // elapsed time
         playerWidth,
         playerHeight};
 
-    if (!SDL_HasIntersection(&candidateX, &obstacleRect))
+    bool blockedX = false;
+    bool blockedY = false;
+    for (const SDL_Rect &obstacle : obstacles)
+    {
+        if (SDL_HasIntersection(&candidateX, &obstacle))
+        {
+            blockedX = true;
+        }
+    }
+
+    if (!blockedX)
     {
         playerX = nextX;
     }
@@ -172,7 +185,14 @@ void Game::update(float dt) // elapsed time
         playerWidth,
         playerHeight};
 
-    if (!SDL_HasIntersection(&candidateY, &obstacleRect))
+    for (const SDL_Rect &obstacle : obstacles)
+    {
+        if (SDL_HasIntersection(&candidateY, &obstacle))
+        {
+            blockedY = true;
+        }
+    }
+    if (!blockedY)
     {
         playerY = nextY;
     }
@@ -196,8 +216,11 @@ void Game::render()
     SDL_SetRenderDrawColor(renderer, 180, 190, 175, 255);
     SDL_RenderDrawRect(renderer, &roomRect);
 
-    SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
-    SDL_RenderFillRect(renderer, &obstacleRect);
+    for (const SDL_Rect &obstacle : obstacles)
+    {
+        SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
+        SDL_RenderFillRect(renderer, &obstacle);
+    }
 
     SDL_Rect Destination = {
         static_cast<int>(playerX),

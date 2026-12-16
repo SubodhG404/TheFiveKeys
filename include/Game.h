@@ -10,7 +10,8 @@ private:
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
     SDL_Texture *testtexture = nullptr;
-    SDL_Rect obstacleRect{300, 300, 40, 40};
+    std::vector<SDL_Rect> obstacles;
+    // 2. Add another entry using braced initialization
     float playerX = 100.0f;
     float playerY = 100.0f;
     float playerSpeed = 250.0f; // pixels per second
