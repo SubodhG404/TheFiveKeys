@@ -139,33 +139,43 @@ void Game::update(float dt) // elapsed time
     const int margin = 40;
     SDL_GetWindowSize(window, &windowWidth, &windowHeight);
 
-    if (moveUp)
+    const int moveX = (moveRight ? 1 : 0) + (moveLeft ? -1 : 0);
+    const int moveY = (moveDown ? 1 : 0) + (moveUp ? -1 : 0);
+
+    const float dx = static_cast<float>(moveX) * playerSpeed * dt;
+    const float dy = static_cast<float>(moveY) * playerSpeed * dt;
+
+    const float nextX = std::clamp(
+        playerX + dx,
+        static_cast<float>(margin),
+        static_cast<float>(windowWidth - margin - playerWidth));
+
+    const SDL_Rect candidateX{
+        static_cast<int>(nextX),
+        static_cast<int>(playerY),
+        playerWidth,
+        playerHeight};
+
+    if (!SDL_HasIntersection(&candidateX, &obstacleRect))
     {
-        playerY -= playerSpeed * dt;
-        if (playerX < 340 && playerX + playerWidth > 300 && playerY < 340 && playerY + playerHeight > 300)
-            playerY += playerSpeed * dt;
-    }
-    if (moveDown)
-    {
-        playerY += playerSpeed * dt;
-        if (playerX < 340 && playerX + playerWidth > 300 && playerY < 340 && playerY + playerHeight > 300)
-            playerY -= playerSpeed * dt;
-    }
-    if (moveLeft)
-    {
-        playerX -= playerSpeed * dt;
-        if (playerX < 340 && playerX + playerWidth > 300 && playerY < 340 && playerY + playerHeight > 300)
-            playerX += playerSpeed * dt;
-    }
-    if (moveRight)
-    {
-        playerX += playerSpeed * dt;
-        if (playerX < 340 && playerX + playerWidth > 300 && playerY < 340 && playerY + playerHeight > 300)
-            playerX -= playerSpeed * dt;
+        playerX = nextX;
     }
 
-    playerY = std::clamp(playerY, static_cast<float>(margin), static_cast<float>(windowHeight - margin - playerHeight));
-    playerX = std::clamp(playerX, static_cast<float>(margin), static_cast<float>(windowWidth - margin - playerWidth));
+    const float nextY = std::clamp(
+        playerY + dy,
+        static_cast<float>(margin),
+        static_cast<float>(windowHeight - margin - playerHeight));
+
+    const SDL_Rect candidateY{
+        static_cast<int>(playerX),
+        static_cast<int>(nextY),
+        playerWidth,
+        playerHeight};
+
+    if (!SDL_HasIntersection(&candidateY, &obstacleRect))
+    {
+        playerY = nextY;
+    }
 }
 
 void Game::render()
@@ -185,12 +195,6 @@ void Game::render()
 
     SDL_SetRenderDrawColor(renderer, 180, 190, 175, 255);
     SDL_RenderDrawRect(renderer, &roomRect);
-
-    SDL_Rect obstacleRect = {
-        300,
-        300,
-        40,
-        40};
 
     SDL_SetRenderDrawColor(renderer, 0, 0, 255, 255);
     SDL_RenderFillRect(renderer, &obstacleRect);

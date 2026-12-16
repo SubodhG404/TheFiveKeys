@@ -10,6 +10,7 @@ private:
     SDL_Window *window = nullptr;
     SDL_Renderer *renderer = nullptr;
     SDL_Texture *testtexture = nullptr;
+    SDL_Rect obstacleRect{300, 300, 40, 40};
     float playerX = 100.0f;
     float playerY = 100.0f;
     float playerSpeed = 250.0f; // pixels per second
