@@ -156,36 +156,52 @@ void Game::update(float dt) // elapsed time
     const int moveX = (moveRight ? 1 : 0) + (moveLeft ? -1 : 0);
     const int moveY = (moveDown ? 1 : 0) + (moveUp ? -1 : 0);
 
-    const float dx = static_cast<float>(moveX) * playerSpeed * dt;
-    const float dy = static_cast<float>(moveY) * playerSpeed * dt;
+    float speed = playerSpeed;
 
-    const float nextX = std::clamp(
-        playerX + dx,
-        static_cast<float>(margin),
-        static_cast<float>(windowWidth - margin - playerWidth));
+    if (moveX != 0 && moveY != 0)
+    {
+        speed = playerSpeed / sqrt(2);
+    }
 
-    const SDL_Rect candidateX{
-        static_cast<int>(nextX),
-        static_cast<int>(playerY),
-        playerWidth,
-        playerHeight};
+    const float dx = static_cast<float>(moveX) * speed * dt;
+    const float dy = static_cast<float>(moveY) * speed * dt;
 
-    if (!overlapsObstacle(candidateX))
-        playerX = nextX;
+    const float maxMovement = std::max(std::abs(dx), std::abs(dy));
+    int stepCount = std::max(1, static_cast<int>(std::ceil(maxMovement / 5.0f)));
 
-    const float nextY = std::clamp(
-        playerY + dy,
-        static_cast<float>(margin),
-        static_cast<float>(windowHeight - margin - playerHeight));
+    const float stepX = dx / stepCount;
+    const float stepY = dy / stepCount;
 
-    const SDL_Rect candidateY{
-        static_cast<int>(playerX),
-        static_cast<int>(nextY),
-        playerWidth,
-        playerHeight};
+    while (stepCount--)
+    {
+        const float nextX = std::clamp(
+            playerX + stepX,
+            static_cast<float>(margin),
+            static_cast<float>(windowWidth - margin - playerWidth));
 
-    if (!overlapsObstacle(candidateY))
-        playerY = nextY;
+        const SDL_Rect candidateX{
+            static_cast<int>(nextX),
+            static_cast<int>(playerY),
+            playerWidth,
+            playerHeight};
+
+        if (!overlapsObstacle(candidateX))
+            playerX = nextX;
+
+        const float nextY = std::clamp(
+            playerY + stepY,
+            static_cast<float>(margin),
+            static_cast<float>(windowHeight - margin - playerHeight));
+
+        const SDL_Rect candidateY{
+            static_cast<int>(playerX),
+            static_cast<int>(nextY),
+            playerWidth,
+            playerHeight};
+
+        if (!overlapsObstacle(candidateY))
+            playerY = nextY;
+    }
 }
 
 void Game::render()

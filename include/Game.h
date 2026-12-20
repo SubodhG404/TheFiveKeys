@@ -2,6 +2,7 @@
 #include <SDL2/SDL.h>
 #include <vector>
 #include <algorithm>
+#include <cmath>
 class Game
 {
 
@@ -14,7 +15,7 @@ private:
     // 2. Add another entry using braced initialization
     float playerX = 100.0f;
     float playerY = 100.0f;
-    float playerSpeed = 250.0f; // pixels per second
+    const float playerSpeed = 250.0f; // pixels per second
     bool moveUp = false;
     bool moveDown = false;
     bool moveLeft = false;
