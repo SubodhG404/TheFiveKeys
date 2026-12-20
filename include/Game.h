@@ -1,8 +1,6 @@
 #pragma once
 #include <SDL2/SDL.h>
 #include <vector>
-#include <algorithm>
-#include <cmath>
 #include "Player.h"
 class Game
 {

@@ -1,6 +1,9 @@
 #include "Game.h"
 #include <SDL2/SDL.h>
 #include <iostream>
+#include <algorithm>
+#include <cmath>
+
 Game::Game()
 {
 }
@@ -39,6 +42,9 @@ void Game::init(const char *title, int xpos, int ypos, int width, int height, bo
             std::cout << "Window Created" << std::endl;
         }
 
+        else
+            return;
+
         renderer = SDL_CreateRenderer(window, -1, 0);
 
         if (renderer)
@@ -46,6 +52,9 @@ void Game::init(const char *title, int xpos, int ypos, int width, int height, bo
             SDL_SetRenderDrawColor(renderer, 169, 180, 164, 166);
             std::cout << "Renderer Created" << std::endl;
         }
+
+        else
+            return;
 
         SDL_Surface *surface = SDL_CreateRGBSurfaceWithFormat(
             0,   // flag = 0
@@ -57,6 +66,7 @@ void Game::init(const char *title, int xpos, int ypos, int width, int height, bo
         if (surface == nullptr)
         {
             std::cout << "Error Creating Suface!" << std::endl;
+            return;
         }
 
         SDL_FillRect(surface, nullptr, // null ptr means fill the whole surface
@@ -71,6 +81,7 @@ void Game::init(const char *title, int xpos, int ypos, int width, int height, bo
         if (testtexture == nullptr)
         {
             std::cout << "Couldn't Create the texture" << std::endl;
+            return;
         }
 
         obstacles.push_back(SDL_Rect{300, 300, 40, 40});
@@ -246,8 +257,8 @@ void Game::render()
 void Game::clean()
 {
     SDL_DestroyTexture(testtexture);
-    SDL_DestroyWindow(window);
     SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
     SDL_Quit();
 
     std::cout << "Game Cleaned" << std::endl;
