@@ -3,6 +3,7 @@
 #include <vector>
 #include <algorithm>
 #include <cmath>
+#include "Player.h"
 class Game
 {
 
@@ -13,17 +14,13 @@ private:
     SDL_Texture *testtexture = nullptr;
     std::vector<SDL_Rect> obstacles;
     // 2. Add another entry using braced initialization
-    float playerX = 100.0f;
-    float playerY = 100.0f;
-    const float playerSpeed = 250.0f; // pixels per second
     bool moveUp = false;
     bool moveDown = false;
     bool moveLeft = false;
     bool moveRight = false;
     int windowWidth, windowHeight;
-    int playerWidth = 20;
-    int playerHeight = 50;
 
+    Player player;
     bool overlapsObstacle(const SDL_Rect &candidate) const;
 
 public:

@@ -156,11 +156,11 @@ void Game::update(float dt) // elapsed time
     const int moveX = (moveRight ? 1 : 0) + (moveLeft ? -1 : 0);
     const int moveY = (moveDown ? 1 : 0) + (moveUp ? -1 : 0);
 
-    float speed = playerSpeed;
+    float speed = player.getSpeed();
 
     if (moveX != 0 && moveY != 0)
     {
-        speed = playerSpeed / sqrt(2);
+        speed = speed / sqrt(2);
     }
 
     const float dx = static_cast<float>(moveX) * speed * dt;
@@ -175,32 +175,32 @@ void Game::update(float dt) // elapsed time
     while (stepCount--)
     {
         const float nextX = std::clamp(
-            playerX + stepX,
+            player.getX() + stepX,
             static_cast<float>(margin),
-            static_cast<float>(windowWidth - margin - playerWidth));
+            static_cast<float>(windowWidth - margin - player.getWidth()));
 
         const SDL_Rect candidateX{
             static_cast<int>(nextX),
-            static_cast<int>(playerY),
-            playerWidth,
-            playerHeight};
+            static_cast<int>(player.getY()),
+            player.getWidth(),
+            player.getHeight()};
 
         if (!overlapsObstacle(candidateX))
-            playerX = nextX;
+            player.setX(nextX);
 
         const float nextY = std::clamp(
-            playerY + stepY,
+            player.getY() + stepY,
             static_cast<float>(margin),
-            static_cast<float>(windowHeight - margin - playerHeight));
+            static_cast<float>(windowHeight - margin - player.getHeight()));
 
         const SDL_Rect candidateY{
-            static_cast<int>(playerX),
+            static_cast<int>(player.getX()),
             static_cast<int>(nextY),
-            playerWidth,
-            playerHeight};
+            player.getWidth(),
+            player.getHeight()};
 
         if (!overlapsObstacle(candidateY))
-            playerY = nextY;
+            player.setY(nextY);
     }
 }
 
@@ -229,10 +229,10 @@ void Game::render()
     }
 
     SDL_Rect Destination = {
-        static_cast<int>(playerX),
-        static_cast<int>(playerY),
-        playerWidth,
-        playerHeight};
+        static_cast<int>(player.getX()),
+        static_cast<int>(player.getY()),
+        player.getWidth(),
+        player.getHeight()};
 
     SDL_RenderCopy(
         renderer,
