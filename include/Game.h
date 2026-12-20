@@ -23,6 +23,8 @@ private:
     int playerWidth = 20;
     int playerHeight = 50;
 
+    bool overlapsObstacle(const SDL_Rect &candidate) const;
+
 public:
     Game();
     ~Game();

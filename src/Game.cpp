@@ -9,6 +9,16 @@ Game::~Game()
 {
 }
 
+bool Game::overlapsObstacle(const SDL_Rect &candidate) const
+{
+    for (const SDL_Rect &obstacle : obstacles)
+    {
+        if (SDL_HasIntersection(&candidate, &obstacle))
+            return true;
+    }
+    return false;
+}
+
 void Game::init(const char *title, int xpos, int ypos, int width, int height, bool fullscreen)
 {
     int flags = 0;
@@ -65,6 +75,7 @@ void Game::init(const char *title, int xpos, int ypos, int width, int height, bo
 
         obstacles.push_back(SDL_Rect{300, 300, 40, 40});
         obstacles.push_back(SDL_Rect{500, 500, 50, 60});
+        obstacles.push_back(SDL_Rect{400, 300, 60, 90});
 
         isRunning = true;
     }
@@ -159,20 +170,8 @@ void Game::update(float dt) // elapsed time
         playerWidth,
         playerHeight};
 
-    bool blockedX = false;
-    bool blockedY = false;
-    for (const SDL_Rect &obstacle : obstacles)
-    {
-        if (SDL_HasIntersection(&candidateX, &obstacle))
-        {
-            blockedX = true;
-        }
-    }
-
-    if (!blockedX)
-    {
+    if (!overlapsObstacle(candidateX))
         playerX = nextX;
-    }
 
     const float nextY = std::clamp(
         playerY + dy,
@@ -185,17 +184,8 @@ void Game::update(float dt) // elapsed time
         playerWidth,
         playerHeight};
 
-    for (const SDL_Rect &obstacle : obstacles)
-    {
-        if (SDL_HasIntersection(&candidateY, &obstacle))
-        {
-            blockedY = true;
-        }
-    }
-    if (!blockedY)
-    {
+    if (!overlapsObstacle(candidateY))
         playerY = nextY;
-    }
 }
 
 void Game::render()
